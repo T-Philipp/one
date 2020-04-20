@@ -24,7 +24,7 @@ module.exports = {
         background_color: `#5b3c88`,
         theme_color: `#5b3c88`,
         display: `minimal-ui`,
-        icon: `src/images/one.png` // This path is relative to the root of the site.
+        icon: `src/images/one.png`
       }
     },
     {

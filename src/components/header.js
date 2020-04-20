@@ -2,7 +2,7 @@ import { Link } from 'gatsby'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
 import React from 'react'
-import Image from '../components/image'
+import Logo from '../components/Logo'
 import SettingsIcon from '@material-ui/icons/Settings'
 
 const Header = ({ siteTitle }) => (
@@ -10,9 +10,7 @@ const Header = ({ siteTitle }) => (
     <div className="title">
       <h1>
         <Link to="/">
-          <Logo>
-            <Image />
-          </Logo>
+          <Logo />
           {siteTitle}
         </Link>
       </h1>
@@ -71,16 +69,6 @@ const Head = styled.header`
       }
     }
   }
-`
-
-const Logo = styled.div`
-  max-width: 50px;
-  width: 50px;
-  height: 50px;
-  display: inline-block;
-  margin-right: 30px;
-  border: 1px solid #fff;
-  border-radius: 50%;
 `
 
 export default Header
