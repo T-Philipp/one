@@ -94,6 +94,11 @@ const Wrapper = styled.div`
     font-size: 1.1rem;
   }
 
+  td,
+  input {
+    font-size: 1.3rem;
+  }
+
   .MuiToolbar-root {
     display: none;
   }

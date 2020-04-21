@@ -5,7 +5,7 @@ export default (type, newValue, oldValue) => {
   const ref = firebase.firestore().collection('words')
   if (type === 'add') {
     const random = useRandom(),
-      newWord = newValue.word.replace(/\W+/g, ''),
+      newWord = newValue.word.replace(/[^a-zA-ZöÖäÄüÜß]/g, ''),
       newWordSearch = newWord.toLowerCase()
 
     return ref
@@ -16,7 +16,7 @@ export default (type, newValue, oldValue) => {
       })
       .then(() => true)
   } else if (type === 'edit') {
-    const newWord = newValue.word.replace(/\W+/g, ''),
+    const newWord = newValue.word.replace(/[^a-zA-ZöÖäÄüÜß]/g, ''),
       newWordSearch = newWord.toLowerCase()
 
     return ref

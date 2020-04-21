@@ -1,8 +1,8 @@
 {
-  "name": "One",
+  "name": "one",
   "private": true,
   "description": "Pick one random word and manage them",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": "Philipp Tavra <philipp@tavra.de>",
   "dependencies": {
     "@material-ui/core": "^4.9.11",
