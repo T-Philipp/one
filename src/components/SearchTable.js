@@ -58,6 +58,7 @@ export default ({ words, reset }) => {
           sorting: false,
           grouping: false,
           filtering: false,
+          draggable: false,
           paging: false
         }}
         data={words}
@@ -80,8 +81,9 @@ const Wrapper = styled.div`
   }
 
   th {
-    background-color: #5b3c88;
-    color: #f6f4fa;
+    background-color: #ddd3eb;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
   }
 
   tr:nth-of-type(2) {
