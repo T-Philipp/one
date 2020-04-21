@@ -1,7 +1,7 @@
 module.exports = {
   siteMetadata: {
     title: `One`,
-    description: `Pick one random word and manage them`,
+    description: `Zufallspicker theokratischer Begiffe`,
     author: `philipp@tavra.de`
   },
   plugins: [
