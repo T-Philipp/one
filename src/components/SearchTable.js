@@ -9,7 +9,7 @@ import Clear from '@material-ui/icons/Clear'
 import DeleteOutline from '@material-ui/icons/DeleteOutline'
 import Edit from '@material-ui/icons/Edit'
 
-export default ({ words }) => {
+export default ({ words, reset }) => {
   const cols = [{ title: 'Wort', field: 'word' }]
   const tableIcons = {
     Add: forwardRef((props, ref) => <AddBox {...props} ref={ref} />),
@@ -20,6 +20,15 @@ export default ({ words }) => {
       <ChevronRight {...props} ref={ref} />
     )),
     Edit: forwardRef((props, ref) => <Edit {...props} ref={ref} />)
+  }
+  const crudAction = (type, newValue, oldValue) => {
+    return new Promise((resolve) => {
+      console.log('type', type)
+      console.log('old', oldValue)
+      console.log('new', newValue)
+      reset()
+      resolve()
+    })
   }
 
   return (
@@ -46,6 +55,7 @@ export default ({ words }) => {
         }}
         options={{
           search: false,
+          sorting: false,
           grouping: false,
           filtering: false,
           paging: false,
@@ -54,15 +64,10 @@ export default ({ words }) => {
         }}
         data={words}
         editable={{
-          onRowAdd: (newData) => {
-            console.log('neu', newData)
-          },
-          onRowUpdate: (newData, oldData) => {
-            console.log('upd', newData)
-          },
-          onRowDelete: (oldData) => {
-            console.log('weg', oldData)
-          }
+          onRowAdd: (newData) => crudAction('add', newData, false),
+          onRowUpdate: (newData, oldData) =>
+            crudAction('edit', newData, oldData),
+          onRowDelete: (oldData) => crudAction('delete', false, oldData)
         }}
       />
     </Wrapper>

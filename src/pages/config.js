@@ -9,8 +9,12 @@ import AddCircleIcon from '@material-ui/icons/AddCircle'
 import TextField from '@material-ui/core/TextField'
 
 export default () => {
-  const [searchStr, setSearchStr] = useState(),
-    words = useGetWords(0, 'search', searchStr)
+  const [searchStr, setSearchStr] = useState(''),
+    words = useGetWords(0, 'search', searchStr),
+    reset = () => {
+      setSearchStr('')
+      words.length = 0
+    }
 
   return (
     <Layout>
@@ -22,10 +26,13 @@ export default () => {
             className="suche"
             label="Suche"
             variant="outlined"
-            onChange={(e) => setSearchStr(e.target.value)}
+            value={searchStr}
+            onChange={(e) => {
+              setSearchStr(e.target.value)
+            }}
           />
         </form>
-        <SearchTable words={words} />
+        <SearchTable words={words} reset={reset} />
         <Button
           variant="contained"
           color="primary"
