@@ -1,0 +1,96 @@
+import React, { forwardRef } from 'react'
+import useCrudWords from '../hooks/useCrudWords'
+import styled from 'styled-components'
+import MaterialTable from 'material-table'
+import AddBox from '@material-ui/icons/AddBox'
+import Check from '@material-ui/icons/Check'
+import ChevronRight from '@material-ui/icons/ChevronRight'
+import Clear from '@material-ui/icons/Clear'
+import DeleteOutline from '@material-ui/icons/DeleteOutline'
+import Edit from '@material-ui/icons/Edit'
+
+export default ({ words }) => {
+  const cols = [{ title: 'Wort', field: 'word' }]
+  const tableIcons = {
+    Add: forwardRef((props, ref) => <AddBox {...props} ref={ref} />),
+    Check: forwardRef((props, ref) => <Check {...props} ref={ref} />),
+    Clear: forwardRef((props, ref) => <Clear {...props} ref={ref} />),
+    Delete: forwardRef((props, ref) => <DeleteOutline {...props} ref={ref} />),
+    DetailPanel: forwardRef((props, ref) => (
+      <ChevronRight {...props} ref={ref} />
+    )),
+    Edit: forwardRef((props, ref) => <Edit {...props} ref={ref} />)
+  }
+
+  return (
+    <Wrapper>
+      <MaterialTable
+        title=""
+        icons={tableIcons}
+        columns={cols}
+        localization={{
+          body: {
+            emptyDataSourceMessage: 'Bitte Wort suchen',
+            addTooltip: 'Hinzufügen',
+            deleteTooltip: 'Wort löschen',
+            editTooltip: 'Wort bearbeiten',
+            editRow: {
+              deleteText: 'Soll das Wort entgültig gelöscht werden?',
+              cancelTooltip: 'Abbrechen',
+              saveTooltip: 'Speichern'
+            }
+          },
+          header: {
+            actions: 'Aktionen'
+          }
+        }}
+        options={{
+          search: false,
+          grouping: false,
+          filtering: false,
+          paging: false,
+          toolbar: true,
+          addRowPosition: 'last'
+        }}
+        data={words}
+        editable={{
+          onRowAdd: (newData) => {
+            console.log('neu', newData)
+          },
+          onRowUpdate: (newData, oldData) => {
+            console.log('upd', newData)
+          },
+          onRowDelete: (oldData) => {
+            console.log('weg', oldData)
+          }
+        }}
+      />
+    </Wrapper>
+  )
+}
+
+const Wrapper = styled.div`
+  margin-bottom: 0;
+
+  table {
+    margin-bottom: 0;
+  }
+
+  th {
+    background-color: #5b3c88;
+    color: #f6f4fa;
+  }
+
+  tr:nth-of-type(2) {
+    background-color: #f6f4fa;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .MuiToolbar-root {
+    display: none;
+  }
+`
