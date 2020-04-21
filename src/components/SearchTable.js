@@ -58,9 +58,7 @@ export default ({ words, reset }) => {
           sorting: false,
           grouping: false,
           filtering: false,
-          paging: false,
-          toolbar: true,
-          addRowPosition: 'last'
+          paging: false
         }}
         data={words}
         editable={{
@@ -93,6 +91,7 @@ const Wrapper = styled.div`
   th,
   td {
     padding: 0.5rem 1.5rem;
+    font-size: 1.1rem;
   }
 
   .MuiToolbar-root {

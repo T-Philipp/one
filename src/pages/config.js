@@ -10,10 +10,18 @@ import TextField from '@material-ui/core/TextField'
 
 export default () => {
   const [searchStr, setSearchStr] = useState(''),
+    [addOpen, setAddOpen] = useState(false),
     words = useGetWords(0, 'search', searchStr),
     reset = () => {
       setSearchStr('')
+      if (addOpen) {
+        clickCreate()
+      }
       words.length = 0
+    },
+    clickCreate = () => {
+      setAddOpen(!addOpen)
+      document.querySelector('button[title="Hinzufügen"]').click()
     }
 
   return (
@@ -41,9 +49,7 @@ export default () => {
           variant="contained"
           color="primary"
           className="btn"
-          onClick={() => {
-            document.querySelector('button[title="Hinzufügen"]').click()
-          }}
+          onClick={clickCreate}
           endIcon={<AddCircleIcon />}
         >
           Anlegen
