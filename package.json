@@ -1,7 +1,7 @@
 {
   "name": "one",
   "private": true,
-  "description": "Pick one random word and manage them",
+  "description": "Zufallspicker theokratischer Begiffe",
   "version": "0.1.0",
   "author": "Philipp Tavra <philipp@tavra.de>",
   "dependencies": {
