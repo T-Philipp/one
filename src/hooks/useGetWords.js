@@ -14,9 +14,17 @@ export default (randomInt, type = 'random', search = '') => {
   useEffect(() => {
     const ref = firebase.firestore().collection('words')
     if (type === 'search') {
-      ref
-        .where('word', '>=', search)
-        .onSnapshot((snapshot) => saveData(snapshot))
+      if (search && search !== '' && search.length >= 2) {
+        const startCode = search.toLowerCase(),
+          endCode = startCode.replace(/.$/, (c) =>
+            String.fromCharCode(c.charCodeAt(0) + 1)
+          )
+
+        ref
+          .where('wordSearch', '>=', startCode)
+          .where('wordSearch', '<', endCode)
+          .onSnapshot((snapshot) => saveData(snapshot))
+      }
     } else {
       async function fetchData() {
         const hitsLo = await ref
