@@ -18,7 +18,7 @@ export default () => {
 
   return (
     <Layout>
-      <SEO title="Wort generieren" />
+      <SEO title="&#9786;" />
       <h1>Zufallstreffer</h1>
       <Card>{wordOutput}</Card>
       <ButtonWrapper>
