@@ -21,7 +21,11 @@ export default () => {
       <SEO title="Konfiguration" />
       <Wrapper>
         <h1>Konfiguration</h1>
-        <form noValidate autoComplete="off">
+        <form
+          noValidate
+          autoComplete="off"
+          onSubmit={(e) => e.preventDefault()}
+        >
           <TextField
             className="suche"
             label="Suche"

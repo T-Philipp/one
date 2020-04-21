@@ -10,26 +10,26 @@ import DeleteOutline from '@material-ui/icons/DeleteOutline'
 import Edit from '@material-ui/icons/Edit'
 
 export default ({ words, reset }) => {
-  const cols = [{ title: 'Wort', field: 'word' }]
-  const tableIcons = {
-    Add: forwardRef((props, ref) => <AddBox {...props} ref={ref} />),
-    Check: forwardRef((props, ref) => <Check {...props} ref={ref} />),
-    Clear: forwardRef((props, ref) => <Clear {...props} ref={ref} />),
-    Delete: forwardRef((props, ref) => <DeleteOutline {...props} ref={ref} />),
-    DetailPanel: forwardRef((props, ref) => (
-      <ChevronRight {...props} ref={ref} />
-    )),
-    Edit: forwardRef((props, ref) => <Edit {...props} ref={ref} />)
-  }
-  const crudAction = (type, newValue, oldValue) => {
-    return new Promise((resolve) => {
-      console.log('type', type)
-      console.log('old', oldValue)
-      console.log('new', newValue)
-      reset()
-      resolve()
-    })
-  }
+  const cols = [{ title: 'Wort', field: 'word' }],
+    tableIcons = {
+      Add: forwardRef((props, ref) => <AddBox {...props} ref={ref} />),
+      Check: forwardRef((props, ref) => <Check {...props} ref={ref} />),
+      Clear: forwardRef((props, ref) => <Clear {...props} ref={ref} />),
+      Delete: forwardRef((props, ref) => (
+        <DeleteOutline {...props} ref={ref} />
+      )),
+      DetailPanel: forwardRef((props, ref) => (
+        <ChevronRight {...props} ref={ref} />
+      )),
+      Edit: forwardRef((props, ref) => <Edit {...props} ref={ref} />)
+    },
+    crudAction = (type, newValue, oldValue) => {
+      return new Promise((resolve) => {
+        useCrudWords(type, newValue, oldValue)
+        reset()
+        resolve()
+      })
+    }
 
   return (
     <Wrapper>

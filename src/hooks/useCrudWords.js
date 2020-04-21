@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react'
 import firebase from '../../firebase'
 
-export default (type = 'create', input = '') => {
+export default (type = 'create', newValue, oldValue) => {
+  console.log('type', type)
+  console.log('old', oldValue)
+  console.log('new', newValue)
   return true
 }
