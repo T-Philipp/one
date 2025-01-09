@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
-import styled from 'styled-components'
-import Layout from '../components/layout'
-import SEO from '../components/seo'
+import { styled } from '@mui/material/styles'
+import Layout from '../components/Layout'
+import SEO from '../components/Seo'
 import useGetWords from '../hooks/useGetWords'
 import useRandom from '../hooks/useRandom'
-import Button from '@material-ui/core/Button'
-import LibraryBooksIcon from '@material-ui/icons/LibraryBooks'
+import Button from '@mui/material/Button'
+import LibraryBooksIcon from '@mui/icons-material/LibraryBooks'
 
-export default () => {
+const Index = () => {
   const [random, setRandom] = useState(),
     words = useGetWords(random),
     randomInt = useRandom(),
@@ -53,3 +53,5 @@ const ButtonWrapper = styled.div`
     font-size: 1.5rem;
   }
 `
+
+export default Index

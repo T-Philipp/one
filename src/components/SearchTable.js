@@ -1,15 +1,16 @@
 import React, { forwardRef } from 'react'
 import useCrudWords from '../hooks/useCrudWords'
-import styled from 'styled-components'
+import { styled } from '@mui/material/styles'
 import MaterialTable from 'material-table'
-import AddBox from '@material-ui/icons/AddBox'
-import Check from '@material-ui/icons/Check'
-import ChevronRight from '@material-ui/icons/ChevronRight'
-import Clear from '@material-ui/icons/Clear'
-import DeleteOutline from '@material-ui/icons/DeleteOutline'
-import Edit from '@material-ui/icons/Edit'
+import AddBox from '@mui/icons-material/AddBox'
+import Check from '@mui/icons-material/Check'
+import ChevronRight from '@mui/icons-material/ChevronRight'
+import Clear from '@mui/icons-material/Clear'
+import DeleteOutline from '@mui/icons-material/DeleteOutline'
+import Edit from '@mui/icons-material/Edit'
 
-export default ({ words, reset }) => {
+const SearchTable = ({ words, reset }) => {
+  const crudAction = useCrudWords('edit', {}, {})
   const cols = [{ title: 'Wort', field: 'word' }],
     tableIcons = {
       Add: forwardRef((props, ref) => <AddBox {...props} ref={ref} />),
@@ -22,13 +23,6 @@ export default ({ words, reset }) => {
         <ChevronRight {...props} ref={ref} />
       )),
       Edit: forwardRef((props, ref) => <Edit {...props} ref={ref} />)
-    },
-    crudAction = (type, newValue, oldValue) => {
-      return new Promise((resolve) => {
-        useCrudWords(type, newValue, oldValue)
-        reset()
-        resolve()
-      })
     }
 
   return (
@@ -105,3 +99,5 @@ const Wrapper = styled.div`
     display: none;
   }
 `
+
+export default SearchTable

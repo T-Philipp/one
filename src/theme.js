@@ -1,6 +1,7 @@
-import { createMuiTheme } from '@material-ui/core/styles'
 
-const theme = createMuiTheme({
+import { createTheme } from '@mui/material/styles'
+
+const theme = createTheme({
   palette: {
     primary: {
       main: '#5b3c88'

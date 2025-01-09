@@ -1,16 +1,16 @@
 import React from 'react'
 import svgLogo from '../images/one.svg'
-import styled from 'styled-components'
+import { styled } from '@mui/material/styles'
 
-export default () => {
+const Logo = () => {
   return (
-    <Logo>
+    <Wrapper>
       <img src={svgLogo} alt="One" />
-    </Logo>
+    </Wrapper>
   )
 }
 
-const Logo = styled.div`
+const Wrapper = styled.div`
   max-width: 50px;
   width: 50px;
   height: 50px;
@@ -19,3 +19,5 @@ const Logo = styled.div`
   border: 1px solid #fff;
   border-radius: 50%;
 `
+
+export default Logo

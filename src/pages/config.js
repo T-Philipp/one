@@ -1,14 +1,14 @@
 import React, { useState } from 'react'
-import styled from 'styled-components'
-import Layout from '../components/layout'
-import SEO from '../components/seo'
+import { styled } from '@mui/material/styles'
+import Layout from '../components/Layout'
+import SEO from '../components/Seo'
 import SearchTable from '../components/SearchTable'
 import useGetWords from '../hooks/useGetWords'
-import Button from '@material-ui/core/Button'
-import AddCircleIcon from '@material-ui/icons/AddCircle'
-import TextField from '@material-ui/core/TextField'
+import Button from '@mui/material/Button'
+import AddCircleIcon from '@mui/icons-material/AddCircle'
+import TextField from '@mui/material/TextField'
 
-export default () => {
+const Config = () => {
   const [searchStr, setSearchStr] = useState(''),
     [addOpen, setAddOpen] = useState(false),
     words = useGetWords(0, 'search', searchStr),
@@ -73,3 +73,4 @@ const Wrapper = styled.div`
     margin-top: 2rem;
   }
 `
+export default Config
