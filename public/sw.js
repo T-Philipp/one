@@ -1,23 +1,53 @@
 /*
- * Abschalt-Service-Worker.
- *
- * Die frühere Gatsby-Version hat unter /sw.js einen Offline-Service-Worker
- * registriert, der die komplette alte App cacht. Browser prüfen diese Datei
- * regelmäßig auf Änderungen: Diese Version löscht alle Caches, meldet sich
- * selbst ab und lädt offene Fenster neu, damit alle die neue Seite bekommen.
+ * Offline-Unterstützung: Seite online immer frisch holen, offline aus dem
+ * Cache. Beim Installieren landen die Startseite und alle ihre Dateien im
+ * Cache, damit One auch beim ersten Spielen ohne Netz funktioniert.
  */
-self.addEventListener('install', () => {
-  self.skipWaiting()
+const CACHE = 'one-v1'
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE)
+      const res = await fetch('/', { cache: 'no-cache' })
+      const html = await res.clone().text()
+      const assets = html.match(/\/assets\/[^"']+/g) ?? []
+      await cache.put('/', res)
+      await cache.addAll([...new Set(assets), '/manifest.webmanifest'])
+      await self.skipWaiting()
+    })()
+  )
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      const keys = await caches.keys()
-      await Promise.all(keys.map((key) => caches.delete(key)))
-      await self.registration.unregister()
-      const windows = await self.clients.matchAll({ type: 'window' })
-      for (const client of windows) client.navigate(client.url)
+      for (const key of await caches.keys()) {
+        if (key !== CACHE) await caches.delete(key)
+      }
+      await self.clients.claim()
+    })()
+  )
+})
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event
+  if (
+    request.method !== 'GET' ||
+    new URL(request.url).origin !== location.origin
+  )
+    return
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE)
+      const key = request.mode === 'navigate' ? '/' : request
+      try {
+        const res = await fetch(request)
+        if (res.ok) await cache.put(key, res.clone())
+        return res
+      } catch {
+        return (await cache.match(key)) ?? Response.error()
+      }
     })()
   )
 })

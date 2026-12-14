@@ -1,10 +1,17 @@
 # One
 
-Zufallspicker theokratischer Begriffe – läuft unter [one.tavra.de](https://one.tavra.de/).
+Begriffe ziehen für eine Raterunde nach dem Prinzip von „Just One“ – mit unseren eigenen, theokratischen Begriffen. Läuft unter [one.tavra.de](https://one.tavra.de/), lässt sich auf den Homescreen legen und funktioniert offline.
 
-Ein Klick auf **Los** zeigt einen zufälligen Begriff. Gezogen wird wie aus einem gemischten Stapel: Jeder Begriff kommt einmal dran, bevor sich etwas wiederholt.
+## So wird gespielt
 
-> **Status:** wird nicht aktiv genutzt oder gepflegt. Die Seite ist bewusst minimal und rein statisch, damit sie ohne Wartung sicher weiterläuft.
+1. Wer raten muss, tippt **Begriff ziehen** und dreht das Handy mit dem Display nach außen.
+2. Nach 3 Sekunden erscheint der Begriff für die Runde (auf Android mit kurzem Vibrieren).
+3. Die anderen schreiben ihre Hinweise auf ihre Tafeln – wie genau, entscheidet die Runde.
+4. Nach dem Raten irgendwo auf den Bildschirm tippen: Der Begriff ist sofort wieder verdeckt.
+
+Gezogen wird wie aus einem gemischten Stapel: Jeder Begriff kommt einmal dran. Ist der Stapel durch, wird neu gemischt.
+
+> Bewusst minimal: keine Runden, keine Punkte, keine Einstellungen, rein statisch.
 
 ## Begriffe ändern
 
@@ -14,7 +21,8 @@ Die Begriffe stehen in [`src/words.json`](src/words.json). Datei bearbeiten (auc
 
 - Vite + TypeScript (Strict), ohne Framework, ohne Laufzeit-Abhängigkeiten
 - Keine Datenbank, keine Schlüssel, keine externen Dienste; strikte Content-Security-Policy in `vercel.json`
-- `public/sw.js` meldet den Service Worker der früheren Gatsby-Version ab und leert dessen Cache
+- `public/sw.js` speichert die Seite für den Offline-Betrieb; online wird immer frisch geladen
+- Hell- und Dunkelmodus folgen der Systemeinstellung
 
 ```sh
 npm install

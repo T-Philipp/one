@@ -26,18 +26,34 @@ describe('Zufall', () => {
 
   it('jedes Wort einmal pro Durchgang, keine direkte Wiederholung', () => {
     const items = ['a', 'b', 'c', 'd']
-    const next = createDeck(items)
-    let prev = ''
+    const deck = createDeck(items)
+    let prev: string | undefined
     for (let round = 0; round < 50; round++) {
       const seen = new Set<string>()
       for (let i = 0; i < items.length; i++) {
-        const w = next()
+        const w = deck.draw()
+        expect(w).toBeDefined()
         expect(w).not.toBe(prev)
-        seen.add(w)
+        seen.add(w as string)
         prev = w
       }
       expect(seen.size).toBe(items.length)
+      expect(deck.draw()).toBeUndefined()
+      deck.reset()
     }
+  })
+
+  it('zählt die übrigen Einträge', () => {
+    const deck = createDeck(['a', 'b', 'c'])
+    expect(deck.size).toBe(3)
+    expect(deck.remaining).toBe(3)
+    deck.draw()
+    expect(deck.remaining).toBe(2)
+    deck.draw()
+    deck.draw()
+    expect(deck.remaining).toBe(0)
+    deck.reset()
+    expect(deck.remaining).toBe(3)
   })
 
   it('leere Liste ist ein Fehler', () => {

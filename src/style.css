@@ -1,130 +1,237 @@
-/* Look der ursprünglichen Version: lila Kopfzeile, helle Karte, breiter Button. */
 :root {
-  --primary: #5b3c88;
-  --primary-dark: #4a2f70;
-  --card: #f6f4fa;
-  --text: hsla(0, 0%, 0%, 0.8);
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-    Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  color: var(--text);
-  -webkit-font-smoothing: antialiased;
+  color-scheme: light dark;
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --line: #e3e2de;
+  --muted-bg: #e8e7e3;
+  --text: #1c1b1f;
+  --muted: #6a6870;
+  --accent: #3d2a57;
+  --accent-text: #3d2a57;
+  --accent-soft: #f0edf4;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-.header {
-  background: var(--primary);
-  margin-bottom: 1.45rem;
-}
-
-.header__inner,
-.main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 1.0875rem;
-}
-
-.header__inner {
-  display: flex;
-  align-items: center;
-  min-height: 4.5rem;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  color: #fff;
-  font-size: 2.25rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.brand__logo {
-  width: 50px;
-  height: 50px;
-  border: 1px solid #fff;
-  border-radius: 50%;
-}
-
-h1 {
-  margin: 0;
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: hsla(0, 0%, 0%, 0.8);
-}
-
-.card {
-  display: block;
-  margin: 4rem 0 1.5rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: var(--card);
-  font-size: 2.5rem;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.card.is-new {
-  animation: appear 0.35s ease-out;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --surface: #1c1c1e;
+    --line: #2c2c2f;
+    --muted-bg: #242427;
+    --text: #ececee;
+    --muted: #a9a7ae;
+    --accent: #6b4e94;
+    --accent-text: #c9b6e4;
+    --accent-soft: #2a2433;
   }
 }
 
-.btn {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px
+    max(28px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.top {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 4px 4px 0;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--muted-bg);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.card {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  text-align: center;
+  container-type: inline-size;
+}
+
+.view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  padding: 0.5rem 1rem;
+}
+
+body[data-state='hidden'] .v-hidden,
+body[data-state='countdown'] .v-countdown,
+body[data-state='word'] .v-word,
+body[data-state='empty'] .v-empty {
+  display: flex;
+  animation: fade 0.2s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+h1 {
+  margin: 8px 0 0;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.badge svg {
+  width: 34px;
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.label {
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Passt die Größe an die Wortlänge an: so groß wie möglich, eine Zeile. */
+.word {
+  margin: 0;
+  font-size: min(56px, 190cqi / var(--len, 8));
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 180px;
+  margin-bottom: 16px;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-width: 6;
+  stroke: var(--accent-soft);
+  transform: rotate(-90deg);
+}
+
+.ring__bar {
+  stroke: var(--accent-text);
+  stroke-linecap: round;
+  stroke-dasharray: 528;
+  animation: drain 3s linear forwards;
+}
+
+@keyframes drain {
+  to {
+    stroke-dashoffset: 528;
+  }
+}
+
+#tick {
+  color: var(--accent-text);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.action {
+  height: 60px;
   border: 0;
-  border-radius: 4px;
-  background: var(--primary);
+  border-radius: 18px;
+  background: var(--accent);
   color: #fff;
   font: inherit;
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow:
-    0 3px 1px -2px rgba(0, 0, 0, 0.2),
-    0 2px 2px 0 rgba(0, 0, 0, 0.14),
-    0 1px 5px 0 rgba(0, 0, 0, 0.12);
-  transition: background 0.2s;
 }
 
-.btn:hover {
-  background: var(--primary-dark);
+.action:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
 }
 
-.btn:focus-visible {
-  outline: 3px solid #b9a5d9;
-  outline-offset: 2px;
+body[data-state='countdown'] .action {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
 }
 
-.btn svg {
-  width: 1.1em;
-  height: 1.1em;
-  fill: currentColor;
+body[data-state='word'] .action {
+  background: var(--muted-bg);
+  color: var(--muted);
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card.is-new {
-    animation: none;
+  .view,
+  .ring__bar {
+    animation: none !important;
   }
 }

@@ -1,6 +1,6 @@
 /**
  * Zufallsauswahl wie aus einem gemischten Stapel: Jedes Wort kommt einmal
- * dran, bevor sich etwas wiederholt, und nie zweimal direkt hintereinander.
+ * dran, bevor neu gemischt wird, und nie zweimal direkt hintereinander.
  */
 
 export type RandomInt = (maxExclusive: number) => number
@@ -35,15 +35,25 @@ export function createDeck<T>(
   let stack: T[] = []
   let last: T | undefined
 
-  return function next(): T {
-    if (stack.length === 0) {
+  const deck = {
+    /** Mischt alle Einträge neu – nicht mit dem zuletzt gezogenen beginnend. */
+    reset() {
       stack = shuffle(items, rnd)
-      // Beim Neumischen nicht mit dem zuletzt gezogenen Wort beginnen.
       if (stack.length > 1 && stack[stack.length - 1] === last) {
         stack.unshift(stack.pop() as T)
       }
-    }
-    last = stack.pop() as T
-    return last
+    },
+    /** Nächster Eintrag, oder `undefined`, wenn der Stapel durch ist. */
+    draw(): T | undefined {
+      const next = stack.pop()
+      if (next !== undefined) last = next
+      return next
+    },
+    get remaining() {
+      return stack.length
+    },
+    size: items.length
   }
+  deck.reset()
+  return deck
 }
