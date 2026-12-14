@@ -1,0 +1,12 @@
+{
+  "name": "One",
+  "short_name": "One",
+  "description": "Zufallspicker theokratischer Begriffe",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#5b3c88",
+  "theme_color": "#5b3c88",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,130 @@
+/* Look der ursprünglichen Version: lila Kopfzeile, helle Karte, breiter Button. */
+:root {
+  --primary: #5b3c88;
+  --primary-dark: #4a2f70;
+  --card: #f6f4fa;
+  --text: hsla(0, 0%, 0%, 0.8);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.header {
+  background: var(--primary);
+  margin-bottom: 1.45rem;
+}
+
+.header__inner,
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.0875rem;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #fff;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand__logo {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: hsla(0, 0%, 0%, 0.8);
+}
+
+.card {
+  display: block;
+  margin: 4rem 0 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: var(--card);
+  font-size: 2.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card.is-new {
+  animation: appear 0.35s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0 2px 2px 0 rgba(0, 0, 0, 0.14),
+    0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #b9a5d9;
+  outline-offset: 2px;
+}
+
+.btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.is-new {
+    animation: none;
+  }
+}

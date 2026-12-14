@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Zufallspicker theokratischer Begriffe" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#5b3c88" />
+    <title>☺ | One</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a class="brand" href="/">
+          <img
+            class="brand__logo"
+            src="/src/logo.png"
+            alt=""
+            width="50"
+            height="50"
+          />
+          <span>One</span>
+        </a>
+      </div>
+    </header>
+    <main class="main">
+      <h1>Zufallstreffer</h1>
+      <output class="card" id="word" aria-live="polite">…</output>
+      <button class="btn" id="go" type="button">
+        Los
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"
+          />
+        </svg>
+      </button>
+    </main>
+  </body>
+</html>
